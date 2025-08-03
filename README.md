@@ -1,2 +1,2 @@
 # Estadistica
-All files from the 'G4112108 Estatística' subject (Robotics Degree, USC).
+All files from the 'G4112108 Estadística' subject (Robotics Degree, USC).
