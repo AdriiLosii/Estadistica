@@ -1,0 +1,99 @@
+---
+title: "Replace with Main Title"
+author: "Your Name"
+date: "AUTOMATIC"
+---
+
+
+```{r echo=FALSE, message=FALSE}
+# include this code chunk as-is to set options
+knitr::opts_chunk$set(comment=NA, prompt=TRUE)
+library(Rcmdr)
+library(car)
+library(RcmdrMisc)
+```
+
+
+```{r echo=FALSE}
+# include this code chunk as-is to enable 3D graphs
+library(rgl)
+knitr::knit_hooks$set(webgl = hook_webgl)
+```
+
+
+```{r}
+setwd("E:/Robotica/1_Curso_2_Cuatri/Estadistica/Tema_03/Practica")
+```
+
+
+```{r}
+E19b <- readXL("E:/Robotica/1_Curso_2_Cuatri/Estadistica/Tema_03/Practica/21_22GR_T3_sin tildes.xlsx", rownames = FALSE, 
+    header = TRUE, na = "", sheet = "19", stringsAsFactors = TRUE)
+```
+
+```{r}
+with(E19b, (t.test(sensor.avion, sensor.tierra, alternative = "two.sided", conf.level = 0.98, paired = TRUE)))
+```
+
+```{r}
+qchisq(c(0.025), df = 9, lower.tail = FALSE)
+```
+
+```{r}
+qchisq(c(0.975), df = 9, lower.tail = FALSE)
+```
+
+```{r}
+library(TeachingDemos)
+```
+
+
+```{r}
+library(TeachingDemos)
+```
+
+
+```{r}
+E5 <- readXL("E:/Robotica/1_Curso_2_Cuatri/Estadistica/Tema_03/Practica/21_22GR_T3_sin tildes.xlsx", 
+    rownames = FALSE, header = TRUE, na = "", sheet = "5", stringsAsFactors = TRUE)
+```
+
+
+```{r}
+robotA <- E5[1:10, 0]
+```
+
+
+```{r}
+robotA <- E5[1:10, ]
+```
+
+```{r}
+sigma.test(robotA$acabado, conf.level = 0.95)
+```
+
+
+```{r}
+load("E:/Robotica/1_Curso_2_Cuatri/Estadistica/Tema_03/Practica/21_22GR_T3_sin tildes.xlsx")
+```
+
+
+```{r}
+t.test(acabado ~ robot, alternative = "two.sided", conf.level = 0.98, var.equal = TRUE, data = E5)
+```
+
+```{r}
+with(E5, tapply(acabado, robot, var, na.rm = TRUE))
+var.test(acabado ~ robot, alternative = "two.sided", conf.level = 0.95, data = E5)
+```
+
+```{r}
+1/0.546522
+```
+
+
+```{r}
+1/8.858373
+```
+
+

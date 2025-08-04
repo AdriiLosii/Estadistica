@@ -1,0 +1,88 @@
+---
+title: "Replace with Main Title"
+author: "Your Name"
+date: "AUTOMATIC"
+---
+
+
+```{r echo=FALSE, message=FALSE}
+# include this code chunk as-is to set options
+knitr::opts_chunk$set(comment=NA, prompt=TRUE)
+library(Rcmdr)
+library(car)
+library(RcmdrMisc)
+```
+
+
+```{r echo=FALSE}
+# include this code chunk as-is to enable 3D graphs
+library(rgl)
+knitr::knit_hooks$set(webgl = hook_webgl)
+```
+
+
+```{r}
+load("C:/Users/adrian.losada.alvare/Desktop/RT.RData")
+```
+
+
+```{r}
+with(RT, Hist(volume, groups = weekday, scale = "frequency", breaks = "Sturges", col = "darkgray"))
+```
+
+```{r}
+library(abind, pos = 18)
+```
+
+
+```{r}
+library(e1071, pos = 19)
+```
+
+
+```{r}
+numSummary(RT[, "precip", drop = FALSE], groups = RT$weekday, statistics = c("mean", "sd", "IQR", 
+    "quantiles"), quantiles = c(0, 0.25, 0.5, 0.75, 1))
+```
+
+```{r}
+RT <- within(RT, {
+    summer <- as.factor(summer)
+})
+```
+
+```{r}
+numSummary(RT[, c("precip", "volume"), drop = FALSE], groups = RT$summer, statistics = c("mean", "sd", 
+    "IQR", "quantiles"), quantiles = c(0, 0.25, 0.5, 0.75, 1))
+```
+
+```{r}
+mean(RT$volume)
+```
+
+
+```{r}
+str(RT)
+```
+
+
+```{r}
+with(RT, mean(volume))
+```
+
+
+```{r}
+mean(RT[, "volume"])
+```
+
+
+```{r}
+mean(RT[, 9])
+```
+
+
+```{r}
+save("RT", file = "E:/Robótica/1_Curso_2_Cuatri/Estadistica/Práctica_tema_0/RT.RData")
+```
+
+

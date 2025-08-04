@@ -1,0 +1,154 @@
+---
+title: "Replace with Main Title"
+author: "Your Name"
+date: "AUTOMATIC"
+---
+
+
+```{r echo=FALSE, message=FALSE}
+# include this code chunk as-is to set options
+knitr::opts_chunk$set(comment=NA, prompt=TRUE)
+library(Rcmdr)
+library(car)
+library(RcmdrMisc)
+```
+
+
+```{r echo=FALSE}
+# include this code chunk as-is to enable 3D graphs
+library(rgl)
+knitr::knit_hooks$set(webgl = hook_webgl)
+```
+
+
+```{r}
+setwd("E:/Robotica/1_Curso_2_Cuatri/Estadistica/Tema_03/Practica")
+```
+
+
+```{r}
+Ej5 <- readXL("E:/Robotica/1_Curso_2_Cuatri/Estadistica/Tema_03/Practica/21_22GR_T3_sin tildes.xlsx", rownames = FALSE, 
+    header = TRUE, na = "", sheet = "P1D1", stringsAsFactors = TRUE)
+```
+
+```{r}
+scatterplot(CPU ~ numero, regLine = FALSE, smooth = FALSE, boxplots = FALSE, data = Ej5)
+```
+
+```{r}
+cor(Ej5[, c("CPU", "numero")], use = "complete")
+```
+
+```{r}
+((10 - 1)/10) * cov(Ej5[, c("CPU", "numero")], use = "complete")
+```
+
+
+```{r}
+(9/10) * cov(Ej5[, c("CPU", "numero")], use = "complete")
+```
+
+
+```{r}
+Ej <- readXL("E:/Robotica/1_Curso_2_Cuatri/Estadistica/Tema_03/Practica/21_22GR_T3_sin tildes.xlsx", rownames = FALSE, 
+    header = TRUE, na = "", sheet = "P1D2", stringsAsFactors = TRUE)
+```
+
+```{r}
+Ej5 <- readXL("E:/Robotica/1_Curso_2_Cuatri/Estadistica/Tema_03/Practica/21_22GR_T3_sin tildes.xlsx", rownames = FALSE, 
+    header = TRUE, na = "", sheet = "P1D1", stringsAsFactors = TRUE)
+```
+
+```{r}
+Ej5 <- readXL("E:/Robotica/1_Curso_2_Cuatri/Estadistica/Tema_03/Practica/21_22GR_T3_sin tildes.xlsx", rownames = FALSE, 
+    header = TRUE, na = "", sheet = "P1D2", stringsAsFactors = TRUE)
+
+```{r}
+scatterplot(resistencia ~ distancia, regLine = FALSE, smooth = FALSE, boxplots = FALSE, data = Ej5)
+```
+
+```{r}
+cor(Ej5[, c("distancia", "resistencia")], use = "complete")
+```
+
+```{r}
+Ej5 <- readXL("E:/Robotica/1_Curso_2_Cuatri/Estadistica/Tema_03/Practica/21_22GR_T3_sin tildes.xlsx", rownames = FALSE, 
+    header = TRUE, na = "", sheet = "P1D3", stringsAsFactors = TRUE)
+```
+
+
+```{r}
+scatterplot(goma ~ plastico, regLine = FALSE, smooth = FALSE, boxplots = FALSE, data = Ej5)
+```
+
+```{r}
+cor(Ej5[, c("goma", "plastico")], use = "complete")
+```
+
+
+```{r}
+(19/20) * cov(Ej5[, c("goma", "plastico")], use = "complete")
+```
+
+
+```{r}
+Ej5 <- readXL("E:/Robotica/1_Curso_2_Cuatri/Estadistica/Tema_03/Practica/21_22GR_T3_sin tildes.xlsx", rownames = FALSE, 
+    header = TRUE, na = "", sheet = "P1D2", stringsAsFactors = TRUE)
+```
+
+
+```{r}
+(9/10) * cov(Ej5[, c("distancia", "resistencia")], use = "complete")
+```
+
+
+```{r}
+Ej4 <- readXL("E:/Robotica/1_Curso_2_Cuatri/Estadistica/Tema_03/Practica/21_22GR_T3_sin tildes.xlsx", rownames = FALSE, 
+    header = TRUE, na = "", sheet = "E1", stringsAsFactors = TRUE)
+```
+
+```{r}
+Ej4 <- within(Ej4, {
+    servidor <- as.factor(servidor)
+})
+```
+
+```{r}
+Boxplot(tiempo.respuesta ~ servidor, data = Ej4, id = list(method = "y"))
+```
+
+```{r}
+library(abind, pos = 18)
+```
+
+
+```{r}
+library(e1071, pos = 19)
+```
+
+
+```{r}
+numSummary(Ej4[, "tiempo.respuesta", drop = FALSE], groups = Ej4$servidor, statistics = c("mean", "sd", "IQR", "quantiles", 
+    "skewness"), quantiles = c(0, 0.25, 0.5, 0.75, 1), type = "2")
+```
+
+```{r}
+Cajas2 <- readXL("E:/Robotica/1_Curso_2_Cuatri/Estadistica/Tema_03/Practica/21_22GR_T3_sin tildes.xlsx", rownames = FALSE, 
+    header = TRUE, na = "", sheet = "E1", stringsAsFactors = TRUE)
+```
+
+```{r}
+Boxplot(~tiempo.respuesta, data = Cajas2, id = list(method = "y"))
+```
+
+```{r}
+Cajas2 <- readXL("E:/Robotica/1_Curso_2_Cuatri/Estadistica/Tema_03/Practica/21_22GR_T3_sin tildes.xlsx", rownames = FALSE, 
+    header = TRUE, na = "", sheet = "16", stringsAsFactors = TRUE)
+```
+
+
+```{r}
+Boxplot(~tiempo.ejec, data = Cajas2, id = list(method = "y"))
+```
+
+

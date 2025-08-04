@@ -1,0 +1,12 @@
+En una cadena de produccion de utilizan 5 simbolos para formar 
+etiquetas etiquetas 3 primeros letras 2 ultimos numeros,
+se utilizan 25 letras y 10 digitos (0 al 9), se puede repetir.
+Si se elige una etiqueta al azar:
+a) Probabilidad(A="Las letras diferentes, digitos iguales)
+Solucion: (25*24*23*10*1)/(25*25*25*10*10)
+
+Binomial:
+n = 10
+P > 0.5
+Sigma^2 = 1.6
+a) Probabilidad(A="Impar y > 6")

@@ -1,0 +1,63 @@
+
+> load("C:/Users/adrian.losada.alvare/Desktop/RT.RData")
+
+> with(RT, Hist(volume, groups = weekday, scale = "frequency", breaks = "Sturges", col = "darkgray"))
+
+> library(abind, pos = 18)
+
+> library(e1071, pos = 19)
+
+> numSummary(RT[, "precip", drop = FALSE], groups = RT$weekday, statistics = c("mean", "sd", "IQR", 
++     "quantiles"), quantiles = c(0, 0.25, 0.5, 0.75, 1))
+            mean        sd    IQR 0% 25% 50%    75% 100% precip:n
+FALSE 0.06428572 0.1501710 0.0200  0   0   0 0.0200 0.68       28
+TRUE  0.10532258 0.3007898 0.0175  0   0   0 0.0175 1.49       62
+
+> RT <- within(RT, {
++     summer <- as.factor(summer)
++ })
+
+> numSummary(RT[, c("precip", "volume"), drop = FALSE], groups = RT$summer, statistics = c("mean", "sd", 
++     "IQR", "quantiles"), quantiles = c(0, 0.25, 0.5, 0.75, 1))
+
+Variable: precip 
+        mean         sd  IQR 0% 25% 50%  75% 100%  n
+0 0.03723077 0.07971644 0.01  0   0   0 0.01 0.34 65
+1 0.23640000 0.45813827 0.29  0   0   0 0.29 1.49 25
+
+Variable: volume 
+      mean       sd IQR  0% 25% 50% 75% 100%  n
+0 357.5231 132.0978 157 129 264 348 421  736 65
+1 421.8800 102.9536 129 155 376 419 505  564 25
+
+> mean(volume)
+
+> str(TR)
+
+> mean(RT$volume)
+[1] 375.4
+
+> str(RT)
+'data.frame':	90 obs. of  10 variables:
+ $ hightemp  : int  83 73 74 95 44 69 66 66 80 79 ...
+ $ lowtemp   : int  50 49 52 61 52 54 39 38 55 45 ...
+ $ avgtemp   : num  66.5 61 63 78 48 61.5 52.5 52 67.5 62 ...
+ $ spring    : int  0 0 1 0 1 1 1 1 0 0 ...
+ $ summer    : Factor w/ 2 levels "0","1": 2 2 1 2 1 1 1 1 2 2 ...
+ $ fall      : int  0 0 0 0 0 0 0 0 0 0 ...
+ $ cloudcover: num  7.6 6.3 7.5 2.6 10 ...
+ $ precip    : num  0 0.29 0.32 0 0.14 ...
+ $ volume    : int  501 419 397 385 200 375 417 629 533 547 ...
+ $ weekday   : Factor w/ 2 levels "FALSE","TRUE": 2 2 2 1 2 2 2 1 1 2 ...
+
+> with(RT, mean(volume))
+[1] 375.4
+
+> mean(RT[,"volume"])
+[1] 375.4
+
+> mean(RT[, 9])
+[1] 375.4
+
+> save("RT", file = "E:/Robótica/1_Curso_2_Cuatri/Estadistica/Práctica_tema_0/RT.RData")
+

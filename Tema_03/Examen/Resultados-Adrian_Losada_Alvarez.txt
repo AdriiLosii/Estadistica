@@ -1,0 +1,63 @@
+
+> Ej_a <- readXL("E:/Robotica/1_Curso_2_Cuatri/Estadistica/Tema_03/Examen/21-22GR evaluaciÃ³n continua T3_1_Lab1.xlsx", 
++     rownames = FALSE, header = TRUE, na = "", sheet = "BLOQUEO", stringsAsFactors = TRUE)
+
+> Boxplot(intrusiones.bloqueadas ~ configuración, data = Ej_a, id = list(method = "y"))
+
+> library(abind, pos = 18)
+
+> library(e1071, pos = 19)
+
+> numSummary(Ej_a[, "intrusiones.bloqueadas", drop = FALSE], groups = Ej_a$configuración, statistics = c("mean", "sd", 
++     "IQR", "quantiles"), quantiles = c(0, 0.25, 0.5, 0.75, 1))
+         mean       sd  IQR 0%   25% 50%   75% 100% intrusiones.bloqueadas:n
+inicial 40.25 8.012326  9.5 21 35.75  39 45.25   53                       20
+nueva   50.00 7.615773 12.0 37 44.00  50 56.00   60                       14
+
+> summary(Ej_a)
+ intrusiones.bloqueadas configuración
+ Min.   :21.00          inicial:20   
+ 1st Qu.:37.25          nueva  :14   
+ Median :44.50                       
+ Mean   :44.26                       
+ 3rd Qu.:50.00                       
+ Max.   :60.00                       
+
+> summary(Ej_a)
+ intrusiones.bloqueadas configuración
+ Min.   :21.00          inicial:20   
+ 1st Qu.:37.25          nueva  :14   
+ Median :44.50                       
+ Mean   :44.26                       
+ 3rd Qu.:50.00                       
+ Max.   :60.00                       
+
+> numSummary(Ej_a[, "intrusiones.bloqueadas", drop = FALSE], statistics = c("mean", "sd", "IQR", "quantiles"), quantiles = c(0, 
++     0.25, 0.5, 0.75, 1))
+     mean       sd   IQR 0%   25%  50% 75% 100%  n
+ 44.26471 9.139686 12.75 21 37.25 44.5  50   60 34
+
+> numSummary(Ej_a[, "intrusiones.bloqueadas", drop = FALSE], groups = Ej_a$configuración, statistics = c("mean", "sd", 
++     "IQR", "quantiles"), quantiles = c(0, 0.25, 0.5, 0.75, 1))
+         mean       sd  IQR 0%   25% 50%   75% 100% intrusiones.bloqueadas:n
+inicial 40.25 8.012326  9.5 21 35.75  39 45.25   53                       20
+nueva   50.00 7.615773 12.0 37 44.00  50 56.00   60                       14
+
+
+> with(Ej_a, Hist(intrusiones.bloqueadas, scale = "frequency", breaks = "Sturges", col = "darkgray"))
+
+> with(Ej_a, Hist(intrusiones.bloqueadas, scale = "frequency", breaks = seq(20,62,7), col = "darkgray"))
+
+> with(Ej_a, Hist(intrusiones.bloqueadas, scale = "frequency", breaks = seq(20,62,7), col = "darkgray", labels=T))
+
+> Boxplot(intrusiones.bloqueadas ~ configuración, data = Ej_a, id = list(method = "y"))
+
+> Boxplot(~intrusiones.bloqueadas, data = Ej_a, id = list(method = "y"))
+
+> with(Ej_a, Hist(intrusiones.bloqueadas, scale = "frequency", breaks = seq(20,62,7), col = "darkgray", labels=T))
+
+> numSummary(Ej_a[, "intrusiones.bloqueadas", drop = FALSE], statistics = c("mean", "sd", "IQR", "quantiles"), quantiles = c(0, 
++     0.25, 0.5, 0.75, 1))
+     mean       sd   IQR 0%   25%  50% 75% 100%  n
+ 44.26471 9.139686 12.75 21 37.25 44.5  50   60 34
+

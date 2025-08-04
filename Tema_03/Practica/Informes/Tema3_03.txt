@@ -1,0 +1,76 @@
+
+> setwd("E:/Robotica/1_Curso_2_Cuatri/Estadistica/Tema_03/Practica")
+
+> Ej5.1 <- readXL("E:/Robotica/1_Curso_2_Cuatri/Estadistica/Tema_03/Practica/21_22GR_T3_sin tildes.xlsx", rownames = FALSE, 
++     header = TRUE, na = "", sheet = "P1D1", stringsAsFactors = TRUE)
+
+> scatterplot(CPU ~ numero, regLine = FALSE, smooth = FALSE, boxplots = FALSE, data = Ej5)
+
+> cor(Ej5[, c("CPU", "numero")], use = "complete")
+             CPU    numero
+CPU    1.0000000 0.9989194
+numero 0.9989194 1.0000000
+
+> (9/10)*cov(Ej5[, c("CPU", "numero")], use = "complete")
+           CPU   numero
+CPU     120.84  1159.32
+numero 1159.32 11146.41
+
+> Ej5.2 <- readXL("E:/Robotica/1_Curso_2_Cuatri/Estadistica/Tema_03/Practica/21_22GR_T3_sin tildes.xlsx", rownames = FALSE, 
++     header = TRUE, na = "", sheet = "P1D2", stringsAsFactors = TRUE)
+
+> scatterplot(resistencia ~ distancia, regLine = FALSE, smooth = FALSE, boxplots = FALSE, data = Ej5)
+
+> cor(Ej5[, c("distancia", "resistencia")], use = "complete")
+            distancia resistencia
+distancia    1.000000   -0.935223
+resistencia -0.935223    1.000000
+
+> (9/10)*cov(Ej5[, c("distancia", "resistencia")], use = "complete")
+            distancia resistencia
+distancia         4.2    -42.6000
+resistencia     -42.6    494.0143
+
+> Ej5.3 <- readXL("E:/Robotica/1_Curso_2_Cuatri/Estadistica/Tema_03/Practica/21_22GR_T3_sin tildes.xlsx", rownames = FALSE, 
++     header = TRUE, na = "", sheet = "P1D3", stringsAsFactors = TRUE)
+
+> scatterplot(goma ~ plastico, regLine = FALSE, smooth = FALSE, boxplots = FALSE, data = Ej5)
+
+> cor(Ej5[, c("goma", "plastico")], use = "complete")
+              goma  plastico
+goma     1.0000000 0.2051517
+plastico 0.2051517 1.0000000
+
+> (19/20)*cov(Ej5[, c("goma", "plastico")], use = "complete")
+             goma  plastico
+goma     539.5064  171.2807
+plastico 171.2807 1292.0216
+
+
+> Ej4 <- readXL("E:/Robotica/1_Curso_2_Cuatri/Estadistica/Tema_03/Practica/21_22GR_T3_sin tildes.xlsx", rownames = FALSE, 
++     header = TRUE, na = "", sheet = "E1", stringsAsFactors = TRUE)
+
+> Ej4 <- within(Ej4, {
++     servidor <- as.factor(servidor)
++ })
+
+> Boxplot(tiempo.respuesta ~ servidor, data = Ej4, id = list(method = "y"))
+
+> library(abind, pos = 18)
+
+> library(e1071, pos = 19)
+
+> numSummary(Ej4[, "tiempo.respuesta", drop = FALSE], groups = Ej4$servidor, statistics = c("mean", "sd", "IQR", "quantiles", 
++     "skewness"), quantiles = c(0, 0.25, 0.5, 0.75, 1), type = "2")
+     mean       sd      IQR   skewness     0%      25%     50%      75%   100% tiempo.respuesta:n
+1 624.199 155.5974 193.8575  0.1044371 360.70 524.4675 597.845 718.3250 859.41                 10
+2 238.123 194.0457 305.4475  0.4644591  10.77  74.3750 200.095 379.8225 549.20                 10
+3 348.440 147.9280 214.6350 -0.6597924  81.72 232.4150 385.180 447.0500 522.35                 10
+
+> Cajas16 <- readXL("E:/Robotica/1_Curso_2_Cuatri/Estadistica/Tema_03/Practica/21_22GR_T3_sin tildes.xlsx", rownames = FALSE, 
++     header = TRUE, na = "", sheet = "16", stringsAsFactors = TRUE)
+
+> Boxplot(~tiempo.ejec, data = Cajas2, id = list(method = "y"))
+[1] "14"
+
+
